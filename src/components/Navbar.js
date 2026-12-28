@@ -10,7 +10,6 @@ const getInitialTheme = () => {
   } catch {
     // Continue with the operating system preference when storage is unavailable.
   }
-
   return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
 };
 
@@ -24,7 +23,7 @@ const Navbar = () => {
     try {
       window.localStorage.setItem("theme", theme);
     } catch {
-      // Theme still works for the current session if storage is disabled.
+      // Theme remains available for the current session.
     }
   }, [theme]);
 
@@ -55,7 +54,7 @@ const Navbar = () => {
         </span>
       </Link>
 
-      <nav className={menuOpen ? "nav-menu active" : "nav-menu"} aria-label="Main navigation">
+      <nav id="primary-navigation" className={menuOpen ? "nav-menu active" : "nav-menu"} aria-label="Main navigation">
         <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
         <NavLink to="/projects" onClick={closeMenu}>Projects</NavLink>
         <NavLink to="/about" onClick={closeMenu}>About</NavLink>
