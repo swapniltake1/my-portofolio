@@ -5,7 +5,9 @@ import "./NavbarStyle.css";
 
 const getInitialTheme = () => {
   try {
-    const savedTheme = window.localStorage.getItem("theme");
+    // Use the new preference key so an old OS-derived dark value does not
+    // override the new light-by-default experience for existing visitors.
+    const savedTheme = window.localStorage.getItem("themePreference");
     if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
   } catch {
     // Fall back to the light theme when storage is unavailable.
@@ -21,7 +23,7 @@ const Navbar = () => {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
-      window.localStorage.setItem("theme", theme);
+      window.localStorage.setItem("themePreference", theme);
     } catch {
       // Theme remains available for the current session.
     }
