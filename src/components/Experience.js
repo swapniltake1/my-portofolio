@@ -1,12 +1,15 @@
 import React from 'react';
 import './ExperienceStyle.css';
+import { getExperienceDuration } from '../utils/experience';
 
 const Experience = () => {
+  const experienceDuration = getExperienceDuration();
+
   return (
     <section className='experience section'>
       <div className='container experience-grid'>
         <div className='section-intro'>
-          <p className='eyebrow'>Experience</p>
+          <p className='eyebrow'>Experience · {experienceDuration}</p>
           <h2>Hands-on delivery from pipeline build to production support.</h2>
         </div>
 
