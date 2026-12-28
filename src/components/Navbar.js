@@ -8,9 +8,9 @@ const getInitialTheme = () => {
     const savedTheme = window.localStorage.getItem("theme");
     if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
   } catch {
-    // Continue with the operating system preference when storage is unavailable.
+    // Fall back to the light theme when storage is unavailable.
   }
-  return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return "light";
 };
 
 const Navbar = () => {
@@ -69,6 +69,7 @@ const Navbar = () => {
           onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
           aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
           title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+          aria-pressed={theme === "dark"}
         >
           {theme === "light" ? <FaMoon size={16} /> : <FaSun size={16} />}
         </button>
