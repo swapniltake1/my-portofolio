@@ -1,59 +1,55 @@
 const ProjectCardData = [
   {
-    title: 'BFSI Medallion Data Platform',
-    category: 'Azure Data Engineering',
-    stack: 'ADF, Databricks, ADLS Gen2, PySpark, Delta Lake',
+    title: "BFSI Medallion Data Platform",
+    category: "Azure Data Engineering",
+    stack: "ADF, Databricks, ADLS Gen2, PySpark, Delta Lake",
     summary:
-      'Built a three-layer Bronze, Silver, and Gold architecture for finance and marketing datasets, moving raw source data into curated analytics-ready tables.',
+      "A finance-focused lakehouse project using a Bronze, Silver, and Gold architecture to organize source data into analytics-ready datasets.",
     highlights: [
-      'Implemented watermark and CDC-based incremental processing.',
-      'Developed business-driven fact and dimension models.',
-      'Added monitoring, reconciliation, and exception handling.'
+      "Designed layered data processing and transformation workflows.",
+      "Focused on incremental ingestion and reliable data movement.",
+      "Structured curated datasets for downstream analytics."
     ],
-    source: 'https://github.com/swapniltake1',
-    view: 'https://github.com/swapniltake1'
+    source: "https://github.com/swapniltake1/BFSI_DATA_ENGINEERING_PROJECT"
   },
   {
-    title: 'Multi-Source Ingestion Workflows',
-    category: 'Data Ingestion',
-    stack: 'ADF, SQL Server, Oracle, REST APIs, CSV, JSON',
+    title: "Automated Lakehouse & RAG Pipeline",
+    category: "Data and AI Engineering",
+    stack: "Lakehouse, Data Pipelines, Retrieval-Augmented Generation",
     summary:
-      'Designed reusable ingestion workflows for structured and semi-structured data from five source types, with validation and failure handling built into each flow.',
+      "An end-to-end project combining automated lakehouse pipeline concepts with retrieval-augmented generation.",
     highlights: [
-      'Parameterized workflows to reduce repeated development effort.',
-      'Added logging, auditing, and data quality checks.',
-      'Supported reliable downstream reporting datasets.'
+      "Bridges data engineering workflows with AI application patterns.",
+      "Explores retrieval over curated data assets.",
+      "Demonstrates a practical data-to-AI project direction."
     ],
-    source: 'https://github.com/swapniltake1',
-    view: 'https://github.com/swapniltake1'
+    source: "https://github.com/swapniltake1/automated-lakehouse-rag-pipeline"
   },
   {
-    title: 'Performance and Quality Engineering',
-    category: 'Optimization',
-    stack: 'PySpark, Spark SQL, Python, Delta Lake',
+    title: "Performance and Quality Engineering",
+    category: "Optimization",
+    stack: "PySpark, Spark SQL, Python, Delta Lake",
     summary:
-      'Applied Spark and SQL optimization patterns alongside validation and reconciliation controls to make production data processing faster and more trustworthy.',
+      "Engineering practices for improving distributed data processing, validating outputs, and making analytical datasets more dependable.",
     highlights: [
-      'Reduced PySpark processing time by 40%.',
-      'Improved reporting performance by 50%.',
-      'Supported root-cause analysis and SLA-driven fixes.'
+      "Applies Spark and SQL optimization techniques.",
+      "Uses validation and reconciliation to improve trust in data.",
+      "Supports root-cause analysis and production reliability."
     ],
-    source: 'https://github.com/swapniltake1',
-    view: 'https://github.com/swapniltake1'
+    source: "https://github.com/swapniltake1"
   },
   {
-    title: 'Production ETL Operations',
-    category: 'Reliability and Support',
-    stack: 'Azure DevOps, ADF, Databricks, Synapse',
+    title: "Production ETL Operations",
+    category: "Reliability and Support",
+    stack: "Azure DevOps, ADF, Databricks, Synapse",
     summary:
-      'Supported scheduled production pipelines from monitoring through troubleshooting, root-cause analysis, deployment coordination, and stakeholder communication.',
+      "Experience supporting scheduled data pipelines through monitoring, troubleshooting, release coordination, and stakeholder communication.",
     highlights: [
-      'Tracked pipeline failures and resolved issues within SLA.',
-      'Coordinated fixes and releases through Azure DevOps.',
-      'Collaborated with analysts, architects, QA, and business stakeholders.'
+      "Investigates pipeline failures and supports SLA-driven fixes.",
+      "Coordinates changes and releases through delivery workflows.",
+      "Collaborates with engineering, QA, and business stakeholders."
     ],
-    source: 'https://github.com/swapniltake1',
-    view: 'https://github.com/swapniltake1'
+    source: "https://github.com/swapniltake1"
   }
 ];
 

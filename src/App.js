@@ -1,22 +1,30 @@
 import React from "react";
-import './index.css';
-import Home from './routes/Home';
-import About from './routes/About';
-import Contact from './routes/Contact';
-import Project from './routes/Project';
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import Home from "./routes/Home";
+import About from "./routes/About";
+import Contact from "./routes/Contact";
+import Project from "./routes/Project";
+import "./index.css";
 
 function App() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <SpeedInsights />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/swapniltake/" element={<Home />} />
-        <Route path="/swapniltake/about" element={<About />} />
-        <Route path="/swapniltake/contact" element={<Contact />} />
-        <Route path="/swapniltake/project" element={<Project />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Project />} />
+        <Route path="/contact" element={<Contact />} />
+
+        {/* Backward-compatible routes for previously shared portfolio URLs. */}
+        <Route path="/swapniltake" element={<Navigate to="/" replace />} />
+        <Route path="/swapniltake/" element={<Navigate to="/" replace />} />
+        <Route path="/swapniltake/about" element={<Navigate to="/about" replace />} />
+        <Route path="/swapniltake/project" element={<Navigate to="/projects" replace />} />
+        <Route path="/swapniltake/contact" element={<Navigate to="/contact" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   );
