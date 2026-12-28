@@ -1,8 +1,10 @@
 import "./AboutContentStyle.css";
 import React from "react";
-import ProfileImg from "./ProfileImg";
+import { getExperienceDuration } from "../utils/experience";
 
 const AboutContent = () => {
+  const experienceDuration = getExperienceDuration();
+
   return (
     <section className="about section">
       <div className="container about-grid">
@@ -12,12 +14,10 @@ const AboutContent = () => {
         </div>
 
         <div className="about-card">
-          <ProfileImg />
-
           <div className="about-copy">
             <p>
               I am a <span className="highlight">Data Engineer</span> with
-              <span className="highlight"> 2.6+ years</span> of experience
+              <span className="highlight"> {experienceDuration}</span> of experience
               designing, developing, and supporting enterprise data solutions
               at Accenture. I work across Azure Data Factory, Azure Databricks,
               PySpark, Python, SQL, ADLS Gen2, and Azure Synapse.
