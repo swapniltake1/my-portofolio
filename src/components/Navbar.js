@@ -1,91 +1,90 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa';
-import './NavbarStyle.css';
+import React, { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FaBars, FaMoon, FaSun, FaTimes } from "react-icons/fa";
+import "./NavbarStyle.css";
+
+const getInitialTheme = () => {
+  try {
+    const savedTheme = window.localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+  } catch {
+    // Continue with the operating system preference when storage is unavailable.
+  }
+
+  return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+};
 
 const Navbar = () => {
-  const [click, setClick] = useState(false);
-  const [color, setColor] = useState(false);
-  const [isLight, setIsLight] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    return savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
-  });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
-  }, [isLight]);
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      // Theme still works for the current session if storage is disabled.
+    }
+  }, [theme]);
 
   useEffect(() => {
-    const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
-    const followSystemTheme = (event) => {
-      if (!localStorage.getItem('theme')) {
-        setIsLight(event.matches);
-      }
+    const updateScrollState = () => setScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
     };
-
-    systemTheme.addEventListener('change', followSystemTheme);
-    return () => systemTheme.removeEventListener('change', followSystemTheme);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
 
-  useEffect(() => {
-    const changeColor = () => setColor(window.scrollY >= 70);
-    changeColor();
-    window.addEventListener('scroll', changeColor);
-    return () => window.removeEventListener('scroll', changeColor);
-  }, []);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className={color ? 'header header-bg' : 'header'}>
-      <Link to='/swapniltake/'>
-        <div className='brand'>
-          <span className='brand-mark'>ST</span>
-          <span>
-            <strong>Swapnil Take</strong>
-            <small>Data Engineer</small>
-          </span>
-        </div>
+    <header className={scrolled ? "header header-bg" : "header"}>
+      <Link className="brand" to="/" onClick={closeMenu} aria-label="Swapnil Take home">
+        <span className="brand-mark" aria-hidden="true">ST</span>
+        <span className="brand-copy">
+          <strong>Swapnil Take</strong>
+          <small>Data Engineer</small>
+        </span>
       </Link>
 
-      <ul className={click ? 'nav-menu active' : 'nav-menu'}>
-        <li>
-          <Link to='/swapniltake/' onClick={() => setClick(false)}>Home</Link>
-        </li>
-        <li>
-          <Link to='/swapniltake/project' onClick={() => setClick(false)}>Projects</Link>
-        </li>
-        <li>
-          <Link to='/swapniltake/about' onClick={() => setClick(false)}>About</Link>
-        </li>
-        <li>
-          <Link to='/swapniltake/contact' onClick={() => setClick(false)}>Contact</Link>
-        </li>
-        <li>
-          <a href='/resume.html' className='nav-resume'>Resume</a>
-        </li>
-      </ul>
+      <nav className={menuOpen ? "nav-menu active" : "nav-menu"} aria-label="Main navigation">
+        <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+        <NavLink to="/projects" onClick={closeMenu}>Projects</NavLink>
+        <NavLink to="/about" onClick={closeMenu}>About</NavLink>
+        <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
+        <a href="/resume.html" className="nav-resume" onClick={closeMenu}>Resume <span aria-hidden="true">↗</span></a>
+      </nav>
 
-      <button
-        className='theme-toggle'
-        type='button'
-        onClick={() => {
-          const nextThemeIsLight = !isLight;
-          setIsLight(nextThemeIsLight);
-          localStorage.setItem('theme', nextThemeIsLight ? 'light' : 'dark');
-        }}
-        aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-        title={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-      >
-        {isLight ? <FaMoon size={17} /> : <FaSun size={17} />}
-      </button>
-
-      <button className='hamburger' type='button' onClick={() => setClick(!click)} aria-label='Toggle navigation'>
-        {click ? (
-          <FaTimes size={20} style={{ color: '#fff' }} />
-        ) : (
-          <FaBars size={20} style={{ color: '#fff' }} />
-        )}
-      </button>
-    </div>
+      <div className="nav-actions">
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
+          aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+          title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+        >
+          {theme === "light" ? <FaMoon size={16} /> : <FaSun size={16} />}
+        </button>
+        <button
+          className="hamburger"
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+        >
+          {menuOpen ? <FaTimes size={19} /> : <FaBars size={19} />}
+        </button>
+      </div>
+    </header>
   );
 };
 
