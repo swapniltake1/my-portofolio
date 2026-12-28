@@ -3,8 +3,11 @@ import '../index.css';
 import React from 'react';
 import intro from '../assets/data-engineering-hero.png';
 import { Link } from 'react-router-dom';
+import { getExperienceDuration } from '../utils/experience';
 
 const HeroImg = () => {
+  const experienceDuration = getExperienceDuration();
+
   return (
     <div className='hero'>
       <div className='mask'>
@@ -15,7 +18,7 @@ const HeroImg = () => {
         <p className='eyebrow'>Data Engineer · Accenture · Pune, India</p>
         <h1>Engineering dependable data products from source to insight.</h1>
         <p className='hero-copy'>
-          Data Engineer with 2.6+ years of experience building scalable ETL/ELT pipelines
+          Data Engineer with {experienceDuration} of experience building scalable ETL/ELT pipelines
           and cloud data solutions with Azure, PySpark, Python, and SQL.
         </p>
 
