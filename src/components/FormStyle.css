@@ -1,60 +1,32 @@
-.contact-section {
-    background: linear-gradient(180deg, var(--bg), var(--surface));
-}
-
-.contact-layout {
-    display: grid;
-    grid-template-columns: 0.82fr 1.18fr;
-    gap: clamp(36px, 7vw, 96px);
-    align-items: start;
-}
-
-.contact-layout p {
-    color: var(--muted);
-}
-
+.contact-section { background: linear-gradient(180deg, var(--bg), var(--surface)); }
+.contact-layout { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(36px, 7vw, 96px); align-items: start; }
+.contact-layout p { color: var(--muted); }
 .contact-card {
-    display: grid;
-    gap: 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.035);
-    padding: 24px;
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-bg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: background 220ms ease, border-color 220ms ease;
 }
-
-.contact-card a,
-.contact-card button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 52px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.045);
-    color: var(--text);
-    font: inherit;
-    font-weight: 750;
-    padding: 12px 14px;
+.contact-card a, .contact-card button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--hover-surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 750;
+  padding: 12px 14px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
-
-.contact-card a::after {
-    content: "Open";
-    color: var(--teal);
-    font-size: 0.82rem;
-}
-
-.contact-card button {
-    cursor: pointer;
-}
-
-.contact-card button::after {
-    content: "Copy";
-    color: var(--amber);
-    font-size: 0.82rem;
-}
-
-@media screen and (max-width: 920px) {
-    .contact-layout {
-        grid-template-columns: 1fr;
-    }
-}
+.contact-card a:hover, .contact-card button:hover { transform: translateY(-2px); border-color: var(--teal); background: var(--surface-strong); }
+.contact-card a::after { content: "Open"; color: var(--teal); font-size: .82rem; }
+.contact-card button { cursor: pointer; }
+.contact-card button::after { content: "Copy"; color: var(--amber); font-size: .82rem; }
+@media screen and (max-width: 920px) { .contact-layout { grid-template-columns: 1fr; } }
